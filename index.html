@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Онлайн-курс «Искусство Фотографии»</title>
+    <style>
+        /* Базовые стили */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif; }
+        body { background-color: #0d0d0d; color: #ffffff; line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Акцентный цвет */
+        .accent { color: #ff4d4d; }
+
+        /* Шапка */
+        header { padding: 20px 0; position: absolute; width: 100%; top: 0; z-index: 10; }
+        .logo { font-size: 24px; font-weight: 800; letter-spacing: 2px; }
+        .logo span { color: #ff4d4d; }
+
+        /* Главный экран */
+        .hero { height: 100vh; display: flex; align-items: center; position: relative; background: linear-gradient(90deg, #0d0d0d 50%, rgba(13,13,13,0.5) 100%), url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') right/cover; }
+        .hero-content { max-width: 600px; }
+        .hero h1 { font-size: 64px; line-height: 1.1; margin-bottom: 20px; font-weight: 800; }
+        .hero p { font-size: 20px; color: #aaa; margin-bottom: 40px; }
+        
+        /* Кнопки */
+        .btn { display: inline-block; background: #ff4d4d; color: white; padding: 18px 45px; text-decoration: none; font-weight: bold; font-size: 18px; border-radius: 50px; transition: 0.3s; border: none; cursor: pointer; box-shadow: 0 10px 20px rgba(255,77,77,0.3); }
+        .btn:hover { background: #e60000; transform: translateY(-3px); box-shadow: 0 15px 25px rgba(255,77,77,0.4); }
+
+        /* Программа курса */
+        .program { padding: 100px 0; background: #111; }
+        .section-title { text-align: center; font-size: 42px; margin-bottom: 60px; font-weight: 800; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .module { background: #1a1a1a; padding: 40px; border-radius: 20px; border: 1px solid #222; transition: 0.3s; }
+        .module:hover { border-color: #ff4d4d; transform: translateY(-5px); }
+        .module h3 { font-size: 24px; margin-bottom: 15px; color: #fff; }
+        .module p { color: #888; font-size: 16px; }
+
+        /* Для кого курс */
+        .audience { padding: 100px 0; background: #0d0d0d; }
+        .audience-list { display: flex; flex-direction: column; gap: 20px; max-width: 800px; margin: 0 auto; }
+        .audience-item { display: flex; align-items: center; gap: 20px; background: #1a1a1a; padding: 25px 30px; border-radius: 15px; }
+        .check { width: 30px; height: 30px; background: #ff4d4d; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; flex-shrink: 0; }
+
+        /* Тарифы */
+        .pricing { padding: 100px 0; background: #111; }
+        .price-card { background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%); padding: 50px 30px; border-radius: 20px; text-align: center; border: 1px solid #222; position: relative; }
+        .price-card.premium { border: 2px solid #ff4d4d; transform: scale(1.05); }
+        .premium-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: #ff4d4d; padding: 5px 20px; border-radius: 20px; font-size: 14px; font-weight: bold; }
+        .price { font-size: 48px; font-weight: 800; margin: 20px 0; }
+        .price span { font-size: 20px; color: #888; font-weight: normal; }
+        .price-card ul { list-style: none; margin: 30px 0; text-align: left; color: #aaa; }
+        .price-card ul li { margin-bottom: 15px; padding-left: 25px; position: relative; }
+        .price-card ul li::before { content: '✓'; position: absolute; left: 0; color: #ff4d4d; font-weight: bold; }
+
+        /* Подвал */
+        footer { padding: 40px; text-align: center; background: #0d0d0d; border-top: 1px solid #222; color: #666; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">LENS<span>PRO</span></div>
+        </div>
+    </header>
+
+    <!-- Главный экран -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Научись делать <span class="accent">крутые</span> фотографии</h1>
+                <p>Онлайн-курс для тех, кто хочет освоить профессиональную камеру и зарабатывать на съемках уже через месяц.</p>
+                <a href="#pricing" class="btn">Начать обучение</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Программа -->
+    <section class="program">
+        <div class="container">
+            <h2 class="section-title">Программа курса</h2>
+            <div class="grid">
+                <div class="module">
+                    <h3>01. Настройки камеры</h3>
+                    <p>Разберемся с выдержкой, диафрагмой и ISO. Перестаньте снимать на автомате.</p>
+                </div>
+                <div class="module">
+                    <h3>02. Композиция</h3>
+                    <p>Как строить кадр, чтобы он цеплял взгляд. Правило третей, золотое сечение и свет.</p>
+                </div>
+                <div class="module">
+                    <h3>03. Обработка</h3>
+                    <p>Цветокоррекция в Lightroom. Создание собственного стиля и пресетов.</p>
+                </div>
+                <div class="module">
+                    <h3>04. Съемка моделей</h3>
+                    <p>Как работать с людьми, позировать и находить вдохновение на локации.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Для кого -->
+    <section class="audience">
+        <div class="container">
+            <h2 class="section-title">Кому подойдет курс</h2>
+            <div class="audience-list">
+                <div class="audience-item">
+                    <div class="check">✓</div>
+                    <div><strong>Новичкам:</strong> Купили камеру, но снимаете на телефон, потому что страшно крутить настройки.</div>
+                </div>
+                <div class="audience-item">
+                    <div class="check">✓</div>
+                    <div><strong>Блогерам:</strong> Хотите делать качественный контент для своих соцсетей без затрат на фотографа.</div>
+                </div>
+                <div class="audience-item">
+                    <div class="check">✓</div>
+                    <div><strong>Тем, кто хочет зарабатывать:</strong> Мечтаете о съемках за деньги, но не знаете, с чего начать.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Тарифы -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2 class="section-title">Выберите тариф</h2>
+            <div class="grid">
+                <div class="price-card">
+                    <h3>Базовый</h3>
+                    <div class="price">4 900 ₽</div>
+                    <ul>
+                        <li>Доступ к видеоурокам</li>
+                        <li>Чат с учениками</li>
+                        <li>Домашние задания</li>
+                    </ul>
+                    <a href="#" class="btn" style="width: 100%;">Купить</a>
+                </div>
+                <div class="price-card premium">
+                    <div class="premium-badge">Хит продаж</div>
+                    <h3>Продвинутый</h3>
+                    <div class="price">9 900 ₽</div>
+                    <ul>
+                        <li>Всё из Базового</li>
+                        <li>Проверка домашних заданий</li>
+                        <li>Личные консультации</li>
+                        <li>Пресеты для Lightroom</li>
+                    </ul>
+                    <a href="#" class="btn" style="width: 100%;">Купить</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 LENS PRO. Все права защищены.</p>
+    </footer>
+
+</body>
+</html>
